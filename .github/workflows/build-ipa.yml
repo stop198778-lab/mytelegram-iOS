@@ -83,7 +83,8 @@ jobs:
             --configurationPath=build-system/my_config.json \
             --codesigningInformationPath=build-system/fake-codesigning \
             --buildNumber=100001 \
-            --configuration=release_arm64
+            --configuration=release_arm64 \
+            --outputBuildArtifactsPath=build/artifacts
 
       - name: Upload IPA
         uses: actions/upload-artifact@v4
