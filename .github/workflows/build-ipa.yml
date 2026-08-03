@@ -70,6 +70,9 @@ jobs:
           }
           JSON
 
+      - name: Import codesigning certificate into keychain
+        run: python3 build-system/Make/ImportCertificates.py --path build-system/fa
+
       - name: Build IPA
         run: |
           python3 build-system/Make/Make.py \
