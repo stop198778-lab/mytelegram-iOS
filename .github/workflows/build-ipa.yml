@@ -33,22 +33,25 @@ jobs:
           python3 - <<'PY'
           f = "submodules/MtProtoKit/Sources/MTDatacenterAuthMessageService.m"
           s = open(f).read()
-          old = ["MIIBCgKCAQEAu+3tvscWDAlEvVylTeMr5FpU2AjgqzoQHPjzp69r0YAtq0a8rX0M"
+          old = ["MIIBCgKCAQEAu+3tvscWDAlEvVylTeMr5FpU2AjgqzoQHPjzp69r0YAtq0a8rX0M",
                  "Ue78F/FRAqBaEbZW6WBzF3AjOlNYpOtvvwGhl9rGCgziunbd9nwcKJBMDWS9O7Mz",
-                 "/8xjz/swIB4V56XcjOhrjUHJ/GniFKoum00xeEcYnr5xnLesvpVMq97Ga6b+xt3H"
+                 "/8xjz/swIB4V56XcjOhrjUHJ/GniFKoum00xeEcYnr5xnLesvpVMq97Ga6b+xt3H",
                  "RftHY/Zy1dG5zs8upuiAOlEiKilhu1IthfMjFG3NF6TiGrO9YU3YixFbJy67jtHk",
-                 "v5FarscM2fC5iWQ2eP1y6jXR64sGU3QjncvozYOePrH9jGcnmzUmj42x/H28IjJQ"
-                 "9EjEc22sPOuauK0IF2QiCGh+TfsKCK189w"]
-          new = ["MIIBCgKCAQEAvrAsjIkmchttYm5MTw9pdMDWEgHS/12xIZekBDZ9PrMi8afpJ+6h"
+                 "v5FarscM2fC5iWQ2eP1y6jXR64sGU3QjncvozYOePrH9jGcnmzUmj42x/H28IjJQ",
+                 "9EjEc22sPOuauK0IF2QiCGh+TfsKCK189wIDAQAB"]
+          new = ["MIIBCgKCAQEAvrAsjIkmchttYm5MTw9pdMDWEgHS/12xIZekBDZ9PrMi8afpJ+6h",
                  "4pHJw0NDdD075EqGj+GZ1NbXxtuEDP8geiPFo8XsdTfk9jj0tPht1O2aVMGa8My+",
-                 "iD2ZMy+rHNTNo1AmFjrvVXyXvNZbVUYkKnTFC/lsFc93pu5BFNb7Vc5q3ZZmDj2f"
+                 "iD2ZMy+rHNTNo1AmFjrvVXyXvNZbVUYkKnTFC/lsFc93pu5BFNb7Vc5q3ZZmDj2f",
                  "gpCx8stSCuwJSOswJtnKsgvZ7jItKWs/Nbu7xOcNwHdVz3xTm8tdNFYJNwhx5aqn",
-                 "WKP/EyLkAkewr8Y1S7OF3YxIsfhoQ0tuZLdv95cwYG3v6jqnpxYTab/mdT8iZlF3"
+                 "WKP/EyLkAkewr8Y1S7OF3YxIsfhoQ0tuZLdv95cwYG3v6jqnpxYTab/mdT8iZlF3",
                  "WnEplB0Z+qxq1rg5xPnNI43H0XkIjmcyIwIDAQAB"]
           for a, b in zip(old, new):
               s = s.replace(a, b)
           open(f, "w").write(s)
-          print("RSA patched OK" if new[0] in s else "RSA PATCH FAILED")
+          ok = ("WnEplB0Z+qxq1rg5xPnNI43H0XkIjmcyIwIDAQAB" in s
+                and "IDAQABIDAQAB" not in s
+                and "u+3tvscW" not in s)
+          print("RSA patched OK" if ok else "RSA PATCH FAILED")
           PY
 
       - name: Create build config
